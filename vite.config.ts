@@ -1,10 +1,9 @@
 import { cloudflare } from "@cloudflare/vite-plugin";
 import { paraglideVitePlugin } from "@inlang/paraglide-js";
-import babel from "@rolldown/plugin-babel";
 import tailwindcss from "@tailwindcss/vite";
 import { devtools } from "@tanstack/devtools-vite";
 import { tanstackStart } from "@tanstack/react-start/plugin/vite";
-import viteReact, { reactCompilerPreset } from "@vitejs/plugin-react";
+import viteReact from "@vitejs/plugin-react";
 import ultraciteFormat from "ultracite/oxfmt";
 import core from "ultracite/oxlint/core";
 import tanstack from "ultracite/oxlint/tanstack";
@@ -62,8 +61,7 @@ export default defineConfig({
               enabled: false,
             },
           }),
-          viteReact(),
-          babel({ presets: [reactCompilerPreset()] }),
+          viteReact({ compiler: true }),
         ]
   ),
   resolve: {
