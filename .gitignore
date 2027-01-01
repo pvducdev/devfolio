@@ -15,6 +15,7 @@ todos.json
 
 # IDE
 .idea
+.vscode
 
 # Paraglide generated files
 src/paraglide
