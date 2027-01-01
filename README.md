@@ -102,6 +102,10 @@ messages/         # Translation files (en, vi)
 pnpm dlx shadcn@latest add <component>
 ```
 
+Local edits to reapply after updating a component:
+
+- `ai-elements/response.tsx`: the class list also removes the outer margin of a first or last code block, because Streamdown wraps code blocks
+
 ## Notes
 
 - React Compiler is enabled - avoid manual `useMemo`/`useCallback`

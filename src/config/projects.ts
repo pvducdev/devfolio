@@ -49,11 +49,11 @@ export const PROJECTS: ProjectConfig[] = [
     package: {
       dependencies: {
         "@google/genai": "^0.x.x",
-        "@inlang/paraglide-js": "^2.x.x",
+        "@inlang/paraglide-js": "^3.x.x",
         "@tanstack/react-router": "^1.x.x",
         "@tanstack/react-start": "^1.x.x",
         "class-variance-authority": "^0.x.x",
-        motion: "^12.x.x",
+        motion: "^15.x.x",
         react: "^19.x.x",
         tailwindcss: "^4.x.x",
         valibot: "^1.x.x",
