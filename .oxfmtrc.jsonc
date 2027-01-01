@@ -22,6 +22,7 @@
   "useTabs": false,
   "ignorePatterns": [
     "dist/**",
+    ".claude/skills/**",
     "src/routeTree.gen.ts",
     "*.min.js",
     "/src/components/ui/*",
