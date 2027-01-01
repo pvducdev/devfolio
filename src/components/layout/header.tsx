@@ -1,12 +1,12 @@
+import { useHotkey } from "@tanstack/react-hotkeys";
 import { Expand, GitBranch, Settings, Shrink } from "lucide-react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { useBoolean } from "usehooks-ts";
 
 import AssistantTrigger from "@/components/assistant/trigger";
 import ButtonWithTooltip from "@/components/common/button-with-tooltip";
 import {
+  HOTKEYS,
   getDisplayKeys,
-  getHotkeyCombo,
 } from "@/components/keyboard-shortcuts/hotkeys";
 import KeyboardShortcutsModal from "@/components/keyboard-shortcuts/modal";
 import LanguageSwitcher from "@/components/layout/language-switcher";
@@ -53,8 +53,8 @@ export default function Header() {
     setValue: setIsShortcutsOpen,
   } = useBoolean(false);
 
-  useHotkeys(getHotkeyCombo("toggleLayout"), toggleStretchLayout);
-  useHotkeys(getHotkeyCombo("showShortcuts"), toggleShortcuts);
+  useHotkey(HOTKEYS.toggleLayout, toggleStretchLayout, { ignoreInputs: true });
+  useHotkey(HOTKEYS.showShortcuts, toggleShortcuts, { ignoreInputs: true });
 
   return (
     <header className="flex h-8 w-full items-center justify-between bg-sidebar">
@@ -82,8 +82,8 @@ export default function Header() {
           <p className="font-medium text-xs">v{SITE_CONFIG.version}</p>
         </div>
       </div>
-      <div className="flex items-center space-x-2 pr-1">
-        <ResumeDialog className="mr-32 flex items-center space-x-2" />
+      <div className="flex items-center gap-2 pr-1">
+        <ResumeDialog className="mr-30 flex items-center space-x-2" />
         <AssistantTrigger />
         <AppSearch />
         <DropdownMenu>

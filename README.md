@@ -93,14 +93,17 @@ messages/         # Translation files (en, vi)
 - **Validation**: Valibot
 - **i18n**: Paraglide-JS
 - **Assistant**: Groq
-- **Testing**: Vitest
-- **Linting**: oxlint and oxfmt (via ultracite)
+- **Toolchain**: Vite+ (`vp`) for dev, build, test, lint and format, with ultracite presets; configured in `vite.config.ts`
 
 ## Adding UI Components
 
 ```bash
 pnpm dlx shadcn@latest add <component>
 ```
+
+Local edits to reapply after updating a component:
+
+- `ai-elements/response.tsx`: the class list also removes the outer margin of a first or last code block, because Streamdown wraps code blocks
 
 ## Notes
 

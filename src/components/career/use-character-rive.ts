@@ -10,7 +10,7 @@ export const useCharacterRive = () => {
   const { rive, RiveComponent } = useRive({
     autoplay: true,
     src: CHARACTER_CONFIG.src,
-    stateMachines: CHARACTER_CONFIG.stateMachine,
+    stateMachine: CHARACTER_CONFIG.stateMachine,
   });
 
   const stateInput = useStateMachineInput(

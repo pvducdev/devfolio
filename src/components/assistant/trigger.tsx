@@ -1,10 +1,10 @@
+import { useHotkey } from "@tanstack/react-hotkeys";
 import { Dog } from "lucide-react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import ButtonWithTooltip from "@/components/common/button-with-tooltip";
 import {
+  HOTKEYS,
   getDisplayKeys,
-  getHotkeyCombo,
 } from "@/components/keyboard-shortcuts/hotkeys";
 import { useAppLayoutActions } from "@/components/layout/store";
 import { Kbd, KbdGroup } from "@/components/ui/kbd";
@@ -18,7 +18,7 @@ export default function AssistantTrigger() {
     togglePanel("assistant");
   };
 
-  useHotkeys(getHotkeyCombo("assistant"), onToggleAssistant);
+  useHotkey(HOTKEYS.assistant, onToggleAssistant, { ignoreInputs: true });
 
   return (
     <ButtonWithTooltip

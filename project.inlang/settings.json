@@ -1,22 +1,19 @@
 {
   "$schema": "https://inlang.com/schema/project-settings",
-  "sourceLanguageTag": "en",
-  "languageTags": ["en", "vi"],
+  "baseLocale": "en",
+  "locales": ["en", "vi"],
   "modules": [
-    "https://cdn.jsdelivr.net/npm/@inlang/message-lint-rule-empty-pattern@latest/dist/index.js",
-    "https://cdn.jsdelivr.net/npm/@inlang/message-lint-rule-missing-translation@latest/dist/index.js",
-    "https://cdn.jsdelivr.net/npm/@inlang/message-lint-rule-without-source@latest/dist/index.js",
-    "https://cdn.jsdelivr.net/npm/@inlang/plugin-message-format@latest/dist/index.js"
+    "https://cdn.jsdelivr.net/npm/@inlang/plugin-message-format@4.6.4/dist/index.js"
   ],
   "plugin.inlang.messageFormat": {
     "pathPattern": [
-      "./messages/{languageTag}/common.json",
-      "./messages/{languageTag}/navigation.json",
-      "./messages/{languageTag}/pages.json",
-      "./messages/{languageTag}/ui.json",
-      "./messages/{languageTag}/assistant.json",
-      "./messages/{languageTag}/commands.json",
-      "./messages/{languageTag}/mobile.json"
+      "./messages/{locale}/common.json",
+      "./messages/{locale}/navigation.json",
+      "./messages/{locale}/pages.json",
+      "./messages/{locale}/ui.json",
+      "./messages/{locale}/assistant.json",
+      "./messages/{locale}/commands.json",
+      "./messages/{locale}/mobile.json"
     ]
   }
 }

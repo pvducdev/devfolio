@@ -1,5 +1,6 @@
 import { createIsomorphicFn } from "@tanstack/react-start";
-import Bowser from "bowser";
+import { getParser } from "bowser";
+import type { Parser } from "bowser";
 
 const SUPPORTED_BROWSERS = {
   chrome: ">=111",
@@ -7,24 +8,25 @@ const SUPPORTED_BROWSERS = {
   edge: ">=111",
   electron: ">=28",
   firefox: ">=121",
+  heytap: ">=0",
+  ladybird: ">=0",
   opera: ">=105",
   safari: ">=16.4",
+  uc: ">=0",
   vivaldi: ">=6.5",
-} satisfies Bowser.Parser.checkTree;
+  vivo: ">=0",
+} satisfies Parser.checkTree;
 
 export const isMobile = createIsomorphicFn()
   .server(() => false)
-  .client(
-    () => Bowser.getParser(navigator.userAgent).getPlatformType() === "mobile"
-  );
+  .client(() => getParser(navigator.userAgent).getPlatformType() === "mobile");
+
+export const isSupportedUserAgent = (userAgent: string): boolean =>
+  getParser(userAgent).satisfies(SUPPORTED_BROWSERS) ?? false;
 
 export const isSupportedBrowser = createIsomorphicFn()
   .server(() => false)
-  .client(
-    () =>
-      Bowser.getParser(navigator.userAgent).satisfies(SUPPORTED_BROWSERS) ??
-      false
-  );
+  .client(() => isSupportedUserAgent(navigator.userAgent));
 
 export const isServer = createIsomorphicFn()
   .server(() => true)
