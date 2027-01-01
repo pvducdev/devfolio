@@ -24,7 +24,7 @@ pnpm dev
 
 ## Code Guidelines
 
-- **Linting**: Biome + ultracite preset (run `pnpm fix`)
+- **Linting**: Vite+ with ultracite presets (run `pnpm fix`)
 - **Testing**: Write tests for new features (`pnpm test`)
 - **Style**: Follow existing patterns, use Tailwind utilities
 - **Validation**: Use Valibot

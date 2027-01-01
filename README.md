@@ -93,8 +93,7 @@ messages/         # Translation files (en, vi)
 - **Validation**: Valibot
 - **i18n**: Paraglide-JS
 - **Assistant**: Groq
-- **Testing**: Vitest
-- **Linting**: oxlint and oxfmt (via ultracite)
+- **Toolchain**: Vite+ (`vp`) for dev, build, test, lint and format, with ultracite presets; configured in `vite.config.ts`
 
 ## Adding UI Components
 

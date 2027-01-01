@@ -6,21 +6,20 @@
   "author": "pvducc.dev@gmail.com",
   "type": "module",
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "build": "vite build",
-    "preview": "vite preview",
+    "dev": "vp dev --port 3000",
+    "build": "vp build",
+    "preview": "vp preview",
     "deploy": "pnpm build && wrangler deploy",
     "deploy:staging": "CLOUDFLARE_ENV=staging pnpm build && wrangler deploy",
     "deploy:production": "CLOUDFLARE_ENV=production pnpm build && wrangler deploy",
     "cf-typegen": "wrangler types",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
-    "format": "oxfmt format",
-    "lint": "oxlint",
-    "check": "ultracite check",
-    "fix": "ultracite fix",
-    "doctor": "ultracite doctor",
-    "prepare": "lefthook install"
+    "test": "vp test run",
+    "format": "vp fmt",
+    "lint": "vp lint",
+    "check": "vp check",
+    "fix": "vp check --fix",
+    "prepare": "vp config"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",
@@ -60,8 +59,8 @@
   },
   "devDependencies": {
     "@babel/core": "^8.0.1",
-    "@cloudflare/vite-plugin": "^1.41.0",
-    "@cloudflare/workers-types": "^4.20260617.1",
+    "@cloudflare/vite-plugin": "^1.72.4",
+    "@cloudflare/workers-types": "^5.20261229.1",
     "@rolldown/plugin-babel": "^0.2.3",
     "@tanstack/devtools-vite": "^0.8.8",
     "@tanstack/react-devtools": "^0.10.17",
@@ -72,15 +71,11 @@
     "@types/react-dom": "^19.2.3",
     "@vitejs/plugin-react": "^6.0.2",
     "babel-plugin-react-compiler": "^1.0.0",
-    "jsdom": "^29.1.1",
-    "lefthook": "^2.1.9",
-    "oxfmt": "^0.41.0",
-    "oxlint": "^1.56.0",
-    "typescript": "^6.0.3",
-    "ultracite": "^7.3.2",
-    "vite": "^8.0.16",
-    "vitest": "^4.1.9",
-    "wrangler": "^4.101.0"
+    "typescript": "^7.1.2",
+    "ultracite": "^8.4.4",
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "wrangler": "^4.177.0"
   },
   "packageManager": "pnpm@12.5.1"
 }

@@ -18,5 +18,6 @@ todos.json
 
 # Paraglide generated files
 src/paraglide
+.vitest/
 project.inlang/cache/paraglide-js
 specs/
