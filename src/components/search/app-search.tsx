@@ -1,13 +1,13 @@
+import { useHotkey } from "@tanstack/react-hotkeys";
 import { useNavigate } from "@tanstack/react-router";
 import { Search } from "lucide-react";
 import { Fragment } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 import { useBoolean } from "usehooks-ts";
 
 import ButtonWithTooltip from "@/components/common/button-with-tooltip";
 import {
+  HOTKEYS,
   getDisplayKeys,
-  getHotkeyCombo,
 } from "@/components/keyboard-shortcuts/hotkeys";
 import {
   CommandDialog,
@@ -44,7 +44,7 @@ export default function AppSearch() {
   const { query, setQuery, groups } = useSearch();
   const navigate = useNavigate();
 
-  useHotkeys(getHotkeyCombo("search"), toggle);
+  useHotkey(HOTKEYS.search, toggle, { ignoreInputs: true });
 
   const handleOpenChange = (nextIsOpen: boolean) => {
     if (!nextIsOpen) {

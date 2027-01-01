@@ -1,11 +1,13 @@
-const HOTKEYS = {
-  assistant: ["mod", "j"],
-  closeAllTabs: ["alt", "shift", "w"],
-  closeTab: ["alt", "w"],
-  search: ["mod", "k"],
-  showShortcuts: ["mod", "alt", "k"],
-  toggleLayout: ["mod", "shift", "f"],
-} as const satisfies Record<string, readonly string[]>;
+import type { HotkeyChord } from "@tanstack/react-hotkeys";
+
+export const HOTKEYS = {
+  assistant: "Mod+J",
+  closeAllTabs: "Alt+Shift+W",
+  closeTab: "Alt+W",
+  search: "Mod+K",
+  showShortcuts: "Mod+Alt+K",
+  toggleLayout: "Mod+Shift+F",
+} as const satisfies Record<string, HotkeyChord>;
 
 export type HotkeyId = keyof typeof HOTKEYS;
 
@@ -15,19 +17,16 @@ export const HOTKEY_GROUPS = {
 } as const satisfies Record<string, readonly HotkeyId[]>;
 
 const KEY_SYMBOLS = {
-  alt: "⌥",
-  ctrl: "⌃",
-  mod: "⌘",
-  shift: "⇧",
+  Alt: "⌥",
+  Mod: "⌘",
+  Shift: "⇧",
 } as const;
 
 type ModifierKey = keyof typeof KEY_SYMBOLS;
 
 const isModifier = (key: string): key is ModifierKey => key in KEY_SYMBOLS;
 
-export const getHotkeyCombo = (id: HotkeyId): string => HOTKEYS[id].join("+");
-
 export const getDisplayKeys = (id: HotkeyId): string[] =>
-  HOTKEYS[id].map((key) =>
-    isModifier(key) ? KEY_SYMBOLS[key] : key.toUpperCase()
-  );
+  HOTKEYS[id]
+    .split("+")
+    .map((key) => (isModifier(key) ? KEY_SYMBOLS[key] : key));

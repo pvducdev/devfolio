@@ -1,6 +1,6 @@
+import { useHotkey } from "@tanstack/react-hotkeys";
 import { useRef } from "react";
 import type { ChangeEvent } from "react";
-import { useHotkeys } from "react-hotkeys-hook";
 
 import { Textarea } from "@/components/ui/textarea";
 
@@ -53,28 +53,14 @@ export default function AssistantInput({
     updateSlashCommands(e.target.value);
   };
 
-  const enterRef = useHotkeys<HTMLTextAreaElement>(
-    "enter",
-    (e) => {
-      if (e.shiftKey) {
-        return;
-      }
-      submitForm();
-    },
-    { enableOnFormTags: ["TEXTAREA"], preventDefault: true }
-  );
-
-  const escapeRef = useHotkeys<HTMLTextAreaElement>(
-    "escape>escape",
-    clearInput,
-    { enableOnFormTags: ["TEXTAREA"] }
-  );
-
-  const mergedRef = (node: HTMLTextAreaElement | null) => {
-    textareaRef.current = node;
-    enterRef(node);
-    escapeRef(node);
-  };
+  useHotkey("Enter", submitForm, {
+    ignoreDefaultPrevented: true,
+    target: textareaRef,
+  });
+  useHotkey(["Escape", "Escape"], clearInput, {
+    preventDefault: false,
+    target: textareaRef,
+  });
 
   return (
     <div className="space-y-1 p-1">
@@ -97,7 +83,7 @@ export default function AssistantInput({
           }
         }}
         placeholder={placeholder}
-        ref={mergedRef}
+        ref={textareaRef}
         value={inputValue}
       />
     </div>
