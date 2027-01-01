@@ -82,8 +82,8 @@ export default function Header() {
           <p className="font-medium text-xs">v{SITE_CONFIG.version}</p>
         </div>
       </div>
-      <div className="flex items-center space-x-2 pr-1">
-        <ResumeDialog className="mr-32 flex items-center space-x-2" />
+      <div className="flex items-center gap-2 pr-1">
+        <ResumeDialog className="mr-30 flex items-center space-x-2" />
         <AssistantTrigger />
         <AppSearch />
         <DropdownMenu>
